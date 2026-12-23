@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-zuvosign.zuvoSign",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Sales"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://zuvosign.com/developers/docs/n8n" }],
+		"primaryDocumentation": [{ "url": "https://zuvosign.com/developers/docs/n8n" }]
+	}
+}

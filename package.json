@@ -1,0 +1,66 @@
+{
+  "name": "n8n-nodes-zuvosign",
+  "version": "0.1.0",
+  "description": "ZuvoSign for n8n: send PDFs for e-signature, follow and download signed documents, use templates and check signed PDFs.",
+  "license": "MIT",
+  "homepage": "https://zuvosign.com/developers",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "zuvosign",
+    "esignature",
+    "e-signature",
+    "pdf",
+    "signature"
+  ],
+  "author": {
+    "name": "ZuvoSign",
+    "email": "hello@zuvosign.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zuvosign/n8n-nodes-zuvosign.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zuvosign/n8n-nodes-zuvosign/issues"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "n8n-node build && node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo",
+    "!dist/package.json"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ZuvoSignApi.credentials.js",
+      "dist/credentials/ZuvoSignOAuth2Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ZuvoSign/ZuvoSign.node.js",
+      "dist/nodes/ZuvoSignTrigger/ZuvoSignTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.3",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "release-it": "21.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

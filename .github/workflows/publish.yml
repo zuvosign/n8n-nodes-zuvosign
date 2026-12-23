@@ -1,0 +1,65 @@
+name: publish
+
+# Runs only once this folder is its own public repository (github.com/zuvosign/n8n-nodes-zuvosign). It never runs
+# inside the ZuvoSign product repository: GitHub reads workflows only from the root .github folder.
+#
+# Checks every pull request and push to main (lint, build, tests, n8n's own scan of the package), and publishes to npm
+# with provenance when a release is published. n8n accepts a verified community node only when it was published from
+# GitHub Actions with provenance (from 1 May 2026), so never publish from a computer.
+#
+# npm: trusted publishing (no secret): on npmjs.com, package settings > Trusted Publishers > GitHub Actions, owner
+# zuvosign, repository n8n-nodes-zuvosign, workflow publish.yml, environment npm. NPM_TOKEN is only a fallback.
+on:
+  release:
+    types: [published]
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - name: n8n's community package scan (local)
+        run: npx -y @n8n/scan-community-package@1.8.0 .
+
+  publish:
+    if: github.event_name == 'release'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing (OIDC) needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11.6.2
+      - run: npm ci --no-audit --no-fund
+      - name: The release tag is the package version
+        run: test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./package.json').version")"
+      - run: npm run build
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
