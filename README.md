@@ -53,7 +53,7 @@ ZuvoSign, check the server name on the page (your own n8n's address, or n8n for 
 There is nothing to copy. You can remove the connection at any time in ZuvoSign under **Settings > Connected apps**.
 
 **API key**: in ZuvoSign, open **Developers > API keys** and make a key. A test key (`zs_test_...`) sends nothing to
-real people; a live key (`zs_live_...`) does. Give the key the read, write and send permissions, and webhooks for the
+real people; a live key (`zs_live_...`) does. Give the key the read, files, write and send permissions, and webhooks for the
 trigger. Paste it into a **ZuvoSign API** credential; n8n checks it right away.
 
 ## Compatibility

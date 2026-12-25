@@ -28,7 +28,7 @@ export class ZuvoSignApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'An API key from Developers on zuvosign.com. A test key (zs_test_) sends nothing to real people; a live key (zs_live_) does. Give it the read, write and send permissions, and webhooks for the trigger.',
+				'An API key from Developers on zuvosign.com. A test key (zs_test_) sends nothing to real people; a live key (zs_live_) does. Give it the read, files, write and send permissions, and webhooks for the trigger.',
 		},
 	];
 

@@ -54,7 +54,7 @@ export class ZuvoSignOAuth2Api implements ICredentialType {
 			displayName: 'Scope',
 			name: 'scope',
 			type: 'hidden',
-			default: 'requests:read requests:send templates:read verify events',
+			default: 'requests:read requests:files requests:send templates:read verify events',
 		},
 		{
 			displayName: 'Auth URI Query Parameters',

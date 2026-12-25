@@ -93,7 +93,7 @@ test('credentials: the API key goes in the Authorization header; OAuth is PKCE w
 	assert.equal(p.clientSecret.default, '');
 	assert.equal(p.authUrl.default, 'https://api.zuvosign.com/oauth/authorize');
 	assert.equal(p.accessTokenUrl.default, 'https://api.zuvosign.com/oauth/token');
-	assert.equal(p.scope.default, 'requests:read requests:send templates:read verify events');
+	assert.equal(p.scope.default, 'requests:read requests:files requests:send templates:read verify events');
 });
 
 test('Send PDF: one multipart call with the file and the JSON, placed on the last page, sent at once', async () => {
