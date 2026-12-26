@@ -7,6 +7,9 @@ node you can send a PDF from any earlier step for signature, send a saved templa
 signed PDF and its certificate of completion, and check the signatures in a PDF. The ZuvoSign Trigger starts a workflow
 when a request is sent, viewed, signed, completed, declined, cancelled or expired.
 
+ZuvoSign gives solo businesses and freelancers free unlimited eSign (fair use applies), and gives developers an
+eSignature API. Signers need no account.
+
 [Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Compatibility](#compatibility) · [Usage](#usage) · [Resources](#resources)
 
 ![Connecting n8n to ZuvoSign: the page names your own n8n server](docs/connect-n8n.png)
