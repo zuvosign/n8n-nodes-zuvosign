@@ -64,3 +64,5 @@ jobs:
       - run: npm run release
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # npm asks for this at the first publish with provenance.
+          NPM_CONFIG_ACCESS: public
